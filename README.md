@@ -341,7 +341,7 @@ erDiagram
 | **`sponsors`** | Stores sponsor tiers, logos, and external URLs. | Standalone showcase table. |
 
 <details>
-<summary><strong>📄 Click to view complete SQL DDL Script (<code>database/schema.sql</code>)</strong></summary>
+<summary><strong>📄 Click to view complete, SQL DDL Script (<code>database/schema.sql</code>)</strong></summary>
 
 ```sql
 CREATE TABLE users (
