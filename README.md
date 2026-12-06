@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🚀 NEXUS '26 — College TechFest Website & Project Plan
+# 🚀 HackNexus '26 — Campus Hackathon Website & Project Plan
 
-**An interactive web platform for discovering college techfest events, exploring live schedules, and registering solo or team participants with instant digital passes.**
+**A sleek, minimalist 36-hour hackathon website and Software Project Management blueprint built with tonal depth, plain-English copy, custom SVG visuals, and instant digital entry passes.**
 
-[![Project Status](https://img.shields.io/badge/Status-Frontend%20Implemented-10b981?style=for-the-badge)](#)
-[![Team Project](https://img.shields.io/badge/Course-Software%20Project%20Management-6366f1?style=for-the-badge)](#)
-[![Frontend](https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20JavaScript-22d3ee?style=for-the-badge)](#)
-[![Database](https://img.shields.io/badge/Planned%20DB-PostgreSQL%20%2F%20MySQL-informational?style=for-the-badge)](#)
+[![Project Status](https://img.shields.io/badge/Status-Frontend%20Implemented-0F9D58?style=for-the-badge)](#)
+[![Team Project](https://img.shields.io/badge/Course-Software%20Project%20Management-E8501A?style=for-the-badge)](#)
+[![Frontend](https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20JavaScript-111113?style=for-the-badge)](#)
+[![Database](https://img.shields.io/badge/Planned%20DB-PostgreSQL%20%2F%20MySQL-6E6E73?style=for-the-badge)](#)
 
 [Overview](#-project-overview) •
 [Implemented Features](#-implemented-website-features) •
@@ -24,8 +24,8 @@
 
 ## 📌 Project Overview
 
-**NEXUS '26** is a team-planned and engineered web portal for our annual college technical festival (`Feb 20–22, 2027`). The goal of this project is two-fold:
-1. **Deliver a fast, responsive, interactive frontend** (`index.html` + `style.css`) that students can open immediately to browse competitions, check multi-day schedules, read rules, and generate registration passes.
+**HackNexus '26** is a team-planned and engineered web portal for our flagship **36-hour campus hackathon** (`Feb 20–21, 2027`). The goal of this project is two-fold:
+1. **Deliver an Apple / Linear / Notion-inspired frontend** (`index.html` + `style.css`) using borderless tonal depth (`#F5F5F7` canvas + `#FFFFFF` surfaces), a single solid accent (`#E8501A`), `DM Sans` + `Inter` typography, and `30ms` snappy micro-interactions with blur-on-scroll reveals.
 2. **Provide a complete Software Project Management (SPM) blueprint**—including Work Breakdown Structure (WBS), team roles, development activities, scalable folder architecture, and a normalized relational database schema—for scaling the platform with a backend API and persistent SQL database.
 
 ---
@@ -34,12 +34,14 @@
 
 The live frontend in [`index.html`](index.html) and [`style.css`](style.css) currently includes:
 
-- **Live Announcement Banner & Sticky Navbar:** Responsive glassmorphic header with mobile menu drawer and live pass counter (`My Passes`).
-- **Hero Section & Real-Time Countdown:** Dynamic countdown timer (`Days / Hours / Mins / Secs`) to **Feb 20, 2027**, plus prize pool and participation highlights.
-- **Interactive Events Catalog:** Category filtering (`All Events`, `Coding & AI`, `Robotics`, `Workshops`, `Esports`), instant keyword search, and **Rules & Info** detail modals for every event.
-- **3-Day Interactive Schedule:** Day-wise timeline tabs (`Day 1`, `Day 2`, `Day 3`) displaying round timings and campus venues.
-- **Solo & Team Registration Flow:** Automatic team-size validation per event, fee calculation preview, and instant **NX26-XXXXXX** digital pass generation stored in `localStorage`.
-- **Speakers, Sponsors & FAQ Accordion:** Keynote speaker cards, sponsor showcase strip, and expandable FAQ items.
+- **Frosted Sticky Navbar:** Minimalist translucent header (`backdrop-filter: saturate(180%) blur(20px)`) with track/schedule/prize/FAQ links, pass counter badge, and mobile drawer.
+- **Editorial Hero & Custom SVG Visual:** Clean hierarchy with live countdown (`Days / Hours / Mins / Secs`) to **Feb 20, 2027** and custom architectural SVG illustration.
+- **Why Join Pillars:** Three borderless editorial pillars with custom stroke icons explaining the hackathon in plain English.
+- **Interactive Track Switcher:** Four hackathon tracks (*AI & Everyday Tools*, *FinTech & Campus Life*, *Climate & Hardware*, *Open Innovation*) with custom SVG visuals and smooth blur transitions.
+- **36-Hour Weekend Schedule:** Segmented Saturday/Sunday toggle with clean unboxed timeline rows.
+- **Prizes Bento & Mentors:** Asymmetric white surfaces highlighting the `₹1,00,000` Grand Winner, `₹50,000` Runner-Up, `₹25,000` Track Awards, and industry mentors.
+- **Zero-Paperwork Registration & Pass Wallet:** Solo/team registration form with instant `HN26-XXXXX` digital passes persisted in `localStorage`.
+- **Blur Scroll Animations & 30ms Feedback:** GPU-accelerated `blur(8px) -> blur(0)` `IntersectionObserver` scroll reveals, `30ms` button/tab transitions, and `prefers-reduced-motion` support.
 
 ---
 
@@ -70,19 +72,19 @@ flowchart LR
 #### Phase 2: Planning & System Design (Week 2)
 | ID | Task | Description | Deliverable | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **T2.1** | UI/UX Wireframing | Design dark-futuristic theme, responsive grids, cards, and modal flows. | Layout Blueprint | ✅ Done |
-| **T2.2** | Design System Tokens | Define CSS custom properties (`--bg`, `--primary`, `--cyan`, typography). | `style.css` `:root` | ✅ Done |
+| **T2.1** | UI/UX Wireframing | Design borderless Apple/Linear-inspired layout, tonal depth, and custom SVGs. | Layout Blueprint | ✅ Done |
+| **T2.2** | Design System Tokens | Define CSS tokens (`#F5F5F7` canvas, `#FFFFFF` surface, `#E8501A` accent, `DM Sans`). | `style.css` `:root` | ✅ Done |
 | **T2.3** | Database Modeling | Design normalized ER diagram and SQL DDL schema for all 9 entities. | SQL Schema & ERD | ✅ Done |
 | **T2.4** | API Contract Design | Define REST routes for auth, events, teams, registrations, and payments. | Endpoint Spec | 🟡 Planned |
 
 #### Phase 3: Frontend Development (Weeks 3–4)
 | ID | Task | Description | Deliverable | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **T3.1** | Landing & Countdown UI | Build hero section, live announcement bar, stats, and countdown timer. | `index.html` + `style.css` | ✅ Done |
-| **T3.2** | Event Catalog & Modal | Implement category tabs, live search, and event rules modal popup. | `index.html` + `style.css` | ✅ Done |
-| **T3.3** | Multi-Day Schedule UI | Build interactive Day 1–3 timeline switcher with venue tags. | `index.html` + `style.css` | ✅ Done |
-| **T3.4** | Registration & Pass Wallet | Build solo/team form validation and `localStorage` pass wallet. | `index.html` + `style.css` | ✅ Done |
-| **T3.5** | Speakers, Sponsors & FAQ | Implement speaker profiles, sponsor strip, and FAQ accordion. | `index.html` + `style.css` | ✅ Done |
+| **T3.1** | Hero & Custom Visuals | Build hero section, live countdown strip, and geometric SVG illustration. | `index.html` + `style.css` | ✅ Done |
+| **T3.2** | Interactive Track Switcher | Build 4 problem tracks with custom SVG graphics and blur-switch animation. | `index.html` + `style.css` | ✅ Done |
+| **T3.3** | Weekend Schedule & Prizes | Build Saturday/Sunday segmented timeline and prizes/mentors bento grid. | `index.html` + `style.css` | ✅ Done |
+| **T3.4** | Registration & Pass Wallet | Build solo/team form validation and `localStorage` pass wallet (`HN26-*`). | `index.html` + `style.css` | ✅ Done |
+| **T3.5** | Motion & FAQ Accordion | Implement `30ms` micro-interactions, blur scroll reveals, and FAQ accordion. | `index.html` + `style.css` | ✅ Done |
 
 #### Phase 4: Backend & Database Implementation (Weeks 4–5)
 | ID | Task | Description | Deliverable | Status |
@@ -125,9 +127,9 @@ To manage the project smoothly from ideation to fest day, our team executes five
 <details open>
 <summary><strong>2. UI/UX Design & Content Curation</strong></summary>
 
-- **Visual Branding:** Maintain a cohesive dark cyber-tech aesthetic (`#070b14` canvas, `#6366f1` indigo, `#22d3ee` cyan) using `Space Grotesk` and `Inter`.
-- **Mobile-First Usability:** Ensure navigation menus, event filters, forms, and QR passes adapt cleanly to smartphone screens.
-- **Event Data Verification:** Coordinate with technical clubs to finalize accurate prize pools, team limits, schedules, and rulebooks.
+- **Minimalist Design System:** Maintain borderless tonal depth (`#F5F5F7` canvas, `#FFFFFF` surfaces, single `#E8501A` accent) paired with `DM Sans` and `Inter` typography.
+- **Plain-English Senior Copywriting:** Keep copy concise, approachable, and free of unnecessary text density or numeric indexes.
+- **Motion & Accessibility:** Pair `30ms` tactile hover states with smooth `blur(8px) -> blur(0)` scroll reveals and `@media (prefers-reduced-motion: reduce)` fallbacks.
 
 </details>
 
@@ -136,7 +138,7 @@ To manage the project smoothly from ideation to fest day, our team executes five
 
 - **Modular Frontend Logic:** Keep markup semantic in `index.html`, styling organized by section in `style.css`, and state transitions clean.
 - **Server-Side Validation (Planned Backend):** Enforce seat capacities, unique `(user_id, event_id)` constraints, JWT authentication, and input sanitization.
-- **Digital Pass Generation:** Issue unique pass tokens (`NX26-XXXXXX`) for fast gate and hall check-ins.
+- **Digital Pass Generation:** Issue unique pass tokens (`HN26-XXXXX`) for fast gate and hall check-ins.
 
 </details>
 
@@ -164,8 +166,8 @@ To manage the project smoothly from ideation to fest day, our team executes five
 ### Current Repository Files
 ```text
 College-techfest-Website/
-├── index.html          # Complete interactive website (Hero, Countdown, Events, Schedule, Registration, FAQ, Passes)
-├── style.css           # Responsive dark-futuristic stylesheet, glassmorphic cards, modals & mobile breakpoints
+├── index.html          # Minimalist hackathon site (Hero, Tracks, Schedule, Prizes, Register, Passes, FAQ)
+├── style.css           # Borderless tonal depth (#F5F5F7 / #FFFFFF), #E8501A accent & 30ms/blur motion CSS
 └── README.md           # Project plan, tasks, activities, file architecture & SQL database schema
 ```
 
@@ -489,6 +491,6 @@ npx serve .
 
 <div align="center">
 
-Built for **Software Project Management (SPM)** • **NEXUS '26 College TechFest Team**
+Built for **Software Project Management (SPM)** • **HackNexus '26 Team**
 
 </div>

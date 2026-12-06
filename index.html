@@ -3,346 +3,439 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS '26 | Annual College TechFest</title>
-  <meta name="description" content="Official website for NEXUS '26 — Annual College Technical Festival featuring hackathons, robotics, workshops, gaming, and live schedule." />
+  <title>HackNexus '26 — Build Something Real in 36 Hours</title>
+  <meta name="description" content="HackNexus '26 is a 36-hour campus hackathon for student builders, designers, and engineers across India." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Live Announcement Bar -->
-  <div class="announcement-bar" role="region" aria-label="Live Announcements">
-    <span class="badge-live">LIVE</span>
-    <p id="announcement-text">Early-bird registrations for HackNexus 24H &amp; RoboWars close on Feb 10, 2027 — Register your team now!</p>
-  </div>
-
-  <!-- Navigation Header -->
+  <!-- Sticky Minimal Navbar -->
   <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="#home" class="logo">
-        <span class="logo-mark">N</span>
-        <span>NEXUS <span class="accent">'26</span></span>
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="HackNexus Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="9" height="9" rx="2.5" fill="currentColor" />
+          <rect x="13" y="13" width="9" height="9" rx="2.5" fill="currentColor" />
+          <circle cx="17.5" cy="6.5" r="4.5" fill="var(--accent)" />
+        </svg>
+        <span>HackNexus</span>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="nav-links" id="nav-links">
-        <a href="#events">Events</a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#tracks">Tracks</a>
         <a href="#schedule">Schedule</a>
-        <a href="#register">Register</a>
-        <a href="#speakers">Speakers</a>
+        <a href="#prizes">Prizes</a>
         <a href="#faq">FAQ</a>
-        <a href="#my-passes" class="nav-pill" id="open-passes-btn">My Passes (<span id="pass-count">0</span>)</a>
+        <a href="#passes" class="nav-pass-link">Pass <span class="pass-badge" id="pass-count">0</span></a>
       </nav>
+
+      <div class="nav-actions">
+        <a href="#register" class="btn btn-accent btn-sm">Register</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- Hero Section -->
     <section class="hero" id="home">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-tag">Feb 20 – 22, 2027 • Main Campus Auditorium</div>
-          <h1>Where Code Meets <span class="gradient-text">Future Innovation</span></h1>
-          <p class="hero-subtitle">
-            Join 3,000+ builders, designers, and engineers for three days of 24-hour hackathons, autonomous robotics, hands-on AI workshops, and esports showdowns.
+        <div class="hero-copy reveal">
+          <div class="pill-meta">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Feb 20 – 21, 2027 &middot; Campus Innovation Hall
+          </div>
+          <h1>Build something real in 36 hours.</h1>
+          <p class="hero-lead">
+            Student builders, designers, and engineers across India come together to ship working products from scratch.
           </p>
-          <div class="hero-actions">
-            <a href="#register" class="btn btn-primary">Register Now</a>
-            <a href="#events" class="btn btn-secondary">Explore Events</a>
+          <div class="hero-cta">
+            <a href="#register" class="btn btn-accent">Register Your Team</a>
+            <a href="#tracks" class="btn btn-ghost">Explore Tracks</a>
           </div>
 
-          <div class="hero-stats">
-            <div class="stat-card">
-              <strong>25+</strong>
-              <span>Tech Events</span>
+          <div class="countdown-strip" aria-label="Countdown to HackNexus">
+            <div class="countdown-unit">
+              <strong id="days">00</strong>
+              <span>Days</span>
             </div>
-            <div class="stat-card">
-              <strong>₹2.5L+</strong>
-              <span>Prize Pool</span>
+            <div class="countdown-unit">
+              <strong id="hours">00</strong>
+              <span>Hours</span>
             </div>
-            <div class="stat-card">
-              <strong>3,000+</strong>
-              <span>Participants</span>
+            <div class="countdown-unit">
+              <strong id="minutes">00</strong>
+              <span>Mins</span>
+            </div>
+            <div class="countdown-unit">
+              <strong id="seconds">00</strong>
+              <span>Secs</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-panel">
-          <div class="countdown-card">
-            <span class="panel-label">Fest Countdown</span>
-            <h2>Ignition Begins In</h2>
-            <div class="countdown-grid" id="countdown">
-              <div class="time-box">
-                <span id="days">00</span>
-                <small>Days</small>
-              </div>
-              <div class="time-box">
-                <span id="hours">00</span>
-                <small>Hours</small>
-              </div>
-              <div class="time-box">
-                <span id="minutes">00</span>
-                <small>Mins</small>
-              </div>
-              <div class="time-box">
-                <span id="seconds">00</span>
-                <small>Secs</small>
-              </div>
-            </div>
-            <div class="countdown-meta">
-              <div>
-                <span class="meta-title">Venue</span>
-                <p>Innovation Block &amp; Central Arena</p>
-              </div>
-              <div>
-                <span class="meta-title">Entry Pass</span>
-                <p>QR Verified Digital ID</p>
-              </div>
+        <!-- Custom Minimalist Hero Architectural Graphic -->
+        <div class="hero-visual reveal" style="--delay: 60ms;" aria-hidden="true">
+          <div class="visual-canvas">
+            <svg viewBox="0 0 440 380" fill="none" class="hero-svg">
+              <rect x="28" y="32" width="384" height="316" rx="28" fill="#FFFFFF" />
+              <!-- Subtle grid dots -->
+              <circle cx="68" cy="72" r="2.5" fill="#D4D4D8" />
+              <circle cx="96" cy="72" r="2.5" fill="#D4D4D8" />
+              <circle cx="124" cy="72" r="2.5" fill="#D4D4D8" />
+              <circle cx="68" cy="100" r="2.5" fill="#D4D4D8" />
+              <circle cx="96" cy="100" r="2.5" fill="#D4D4D8" />
+              <circle cx="124" cy="100" r="2.5" fill="#D4D4D8" />
+
+              <!-- Abstract node connections -->
+              <path d="M120 205 C180 205, 195 135, 255 135" stroke="#E4E4E7" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M120 205 C185 205, 200 265, 275 265" stroke="#E4E4E7" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M255 135 L330 185" stroke="#E8501A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6" />
+              <path d="M275 265 L330 185" stroke="#111113" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Floating geometric cards -->
+              <rect x="64" y="172" width="92" height="66" rx="16" fill="#F5F5F7" />
+              <circle cx="90" cy="198" r="10" fill="#111113" />
+              <rect x="108" y="193" width="32" height="6" rx="3" fill="#D4D4D8" />
+              <rect x="78" y="216" width="60" height="6" rx="3" fill="#E4E4E7" />
+
+              <rect x="220" y="96" width="112" height="76" rx="18" fill="#F5F5F7" />
+              <rect x="240" y="118" width="28" height="28" rx="8" fill="#E8501A" />
+              <rect x="278" y="122" width="38" height="7" rx="3.5" fill="#111113" />
+              <rect x="278" y="136" width="26" height="6" rx="3" fill="#A1A1AA" />
+
+              <rect x="228" y="232" width="118" height="68" rx="16" fill="#F5F5F7" />
+              <rect x="248" y="254" width="76" height="8" rx="4" fill="#111113" />
+              <rect x="248" y="270" width="50" height="6" rx="3" fill="#A1A1AA" />
+
+              <!-- Output Node -->
+              <circle cx="342" cy="185" r="24" fill="#111113" />
+              <path d="M334 185 L340 191 L352 179" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="visual-caption">
+              <span>₹2,50,000 in Grants</span>
+              <span>Teams of 2 to 4</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Events Section -->
-    <section class="section" id="events">
+    <!-- Why Join Section -->
+    <section class="section">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Competitions &amp; Workshops</span>
-            <h2>Featured Fest Events</h2>
-          </div>
-          <div class="search-box">
-            <input type="search" id="event-search" placeholder="Search events, tools, or venues..." aria-label="Search events" />
-          </div>
+        <div class="section-head reveal">
+          <span class="eyebrow">Built for Makers</span>
+          <h2>Less slides. More shipping.</h2>
         </div>
 
-        <div class="filter-tabs" role="tablist" aria-label="Event categories">
-          <button class="filter-btn active" data-category="all">All Events</button>
-          <button class="filter-btn" data-category="technical">Coding &amp; AI</button>
-          <button class="filter-btn" data-category="robotics">Robotics</button>
-          <button class="filter-btn" data-category="workshop">Workshops</button>
-          <button class="filter-btn" data-category="gaming">Esports</button>
+        <div class="pillars-grid">
+          <article class="pillar reveal" style="--delay: 30ms;">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M8 9L4 12L8 15M16 9L20 12L16 15M13.5 6L10.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Ship working products</h3>
+            <p>Working demos beat slide decks. Build real software or hardware with live feedback from senior engineers.</p>
+          </article>
+
+          <article class="pillar reveal" style="--delay: 60ms;">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M3.5 18.5C3.5 15.8 6 14 9 14C12 14 14.5 15.8 14.5 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="17" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M16.5 14.5C18.8 14.8 20.5 16.3 20.5 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Open across India</h3>
+            <p>Bring a team from your college, mix across campuses, or find teammates at our opening mixer.</p>
+          </article>
+
+          <article class="pillar reveal" style="--delay: 90ms;">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L14.5 8.2L20 9L16 13L17 18.5L12 15.8L7 18.5L8 13L4 9L9.5 8.2L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Grants &amp; internships</h3>
+            <p>Top teams win cash prizes, cloud credits, and fast-track internship interviews with hiring partners.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracks Section -->
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Problem Tracks</span>
+          <h2>Pick a problem worth solving.</h2>
         </div>
 
-        <div class="events-grid" id="events-grid">
-          <!-- Populated dynamically via JS for filtering & registration linking -->
+        <div class="tracks-shell reveal" style="--delay: 30ms;">
+          <div class="track-selector" role="tablist" aria-label="Hackathon Tracks">
+            <button class="track-tab active" data-track="ai" type="button" role="tab" aria-selected="true">
+              <span class="track-name">AI &amp; Everyday Tools</span>
+              <span class="track-sub">Workflows, voice, local languages</span>
+            </button>
+            <button class="track-tab" data-track="fintech" type="button" role="tab" aria-selected="false">
+              <span class="track-name">FinTech &amp; Campus Life</span>
+              <span class="track-sub">UPI tools, budgeting, student ops</span>
+            </button>
+            <button class="track-tab" data-track="climate" type="button" role="tab" aria-selected="false">
+              <span class="track-name">Climate &amp; Hardware</span>
+              <span class="track-sub">Sensors, energy, campus sustainability</span>
+            </button>
+            <button class="track-tab" data-track="open" type="button" role="tab" aria-selected="false">
+              <span class="track-name">Open Innovation</span>
+              <span class="track-sub">Any bold idea built cleanly</span>
+            </button>
+          </div>
+
+          <div class="track-panel" id="track-panel">
+            <div class="track-visual" id="track-svg-wrap" aria-hidden="true"></div>
+            <div class="track-copy">
+              <span class="track-tag" id="track-tag">Track Focus</span>
+              <h3 id="track-title">AI &amp; Everyday Tools</h3>
+              <p id="track-desc"></p>
+              <div class="track-meta">
+                <div>
+                  <span>Ideal Stack</span>
+                  <strong id="track-stack"></strong>
+                </div>
+                <div>
+                  <span>Track Award</span>
+                  <strong id="track-award"></strong>
+                </div>
+              </div>
+              <button class="btn btn-accent btn-sm" id="track-register-btn" type="button">Register for this Track</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Schedule Section -->
-    <section class="section section-alt" id="schedule">
+    <section class="section" id="schedule">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">3-Day Timeline</span>
-            <h2>Event Schedule</h2>
+        <div class="section-row reveal">
+          <div class="section-head">
+            <span class="eyebrow">36-Hour Flow</span>
+            <h2>Weekend schedule.</h2>
           </div>
-          <div class="day-tabs" role="tablist" aria-label="Fest Days">
-            <button class="day-btn active" data-day="1">Day 1 • Feb 20</button>
-            <button class="day-btn" data-day="2">Day 2 • Feb 21</button>
-            <button class="day-btn" data-day="3">Day 3 • Feb 22</button>
+
+          <div class="segmented-control" role="tablist" aria-label="Schedule Days">
+            <button class="seg-btn active" data-day="1" type="button">Saturday &middot; Feb 20</button>
+            <button class="seg-btn" data-day="2" type="button">Sunday &middot; Feb 21</button>
           </div>
         </div>
 
-        <div class="timeline" id="schedule-timeline">
-          <!-- Populated dynamically via JS -->
+        <div class="schedule-list reveal" id="schedule-list" style="--delay: 30ms;"></div>
+      </div>
+    </section>
+
+    <!-- Prizes & Mentors Section -->
+    <section class="section" id="prizes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Rewards &amp; Guidance</span>
+          <h2>Built to reward craft.</h2>
+        </div>
+
+        <div class="prizes-bento">
+          <article class="prize-hero surface reveal" style="--delay: 30ms;">
+            <span class="eyebrow">Grand Winner</span>
+            <strong class="prize-amount">₹1,00,000</strong>
+            <p>Awarded to the most complete, useful, and thoughtfully engineered product across all tracks.</p>
+          </article>
+
+          <article class="prize-card surface reveal" style="--delay: 60ms;">
+            <span class="eyebrow">Runner-Up</span>
+            <strong class="prize-sub-amount">₹50,000</strong>
+            <p>Cash grant plus cloud credits and engineering mentorship.</p>
+          </article>
+
+          <article class="prize-card surface reveal" style="--delay: 90ms;">
+            <span class="eyebrow">Best Track Hacks</span>
+            <strong class="prize-sub-amount">₹25,000 each</strong>
+            <p>Four separate track awards for focused excellence.</p>
+          </article>
+        </div>
+
+        <div class="mentors-wrap reveal" style="--delay: 60ms;">
+          <p class="mentors-label">Judges &amp; Mentors</p>
+          <div class="mentors-grid">
+            <div class="mentor-item">
+              <div class="mentor-avatar">AM</div>
+              <div>
+                <strong>Ananya Mehta</strong>
+                <span>Principal AI Engineer, CloudScale</span>
+              </div>
+            </div>
+            <div class="mentor-item">
+              <div class="mentor-avatar">RK</div>
+              <div>
+                <strong>Rohan Kulkarni</strong>
+                <span>Staff Systems Architect, PayGrid</span>
+              </div>
+            </div>
+            <div class="mentor-item">
+              <div class="mentor-avatar">NS</div>
+              <div>
+                <strong>Neha Subramanian</strong>
+                <span>Design Lead, CraftFlow India</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Registration Section -->
     <section class="section" id="register">
-      <div class="container register-layout">
-        <div class="register-info">
-          <span class="section-eyebrow">Instant Digital Pass</span>
-          <h2>Register for NEXUS '26</h2>
+      <div class="container register-grid">
+        <div class="register-copy reveal">
+          <span class="eyebrow">Zero Paperwork</span>
+          <h2>Save your team’s spot.</h2>
           <p>
-            Select any competition or workshop, enter your participant or team details, and receive a unique QR-ready entry pass immediately.
+            Registration is free for shortlisted student teams. Enter your details once to generate an instant campus check-in pass.
           </p>
 
-          <ul class="perk-list">
-            <li><strong>Solo &amp; Team Support:</strong> Automatic team size validation per event.</li>
-            <li><strong>Instant Entry Token:</strong> Unique pass ID saved locally for quick preview.</li>
-            <li><strong>Certificates Included:</strong> Digital merit &amp; participation certificates for all verified attendees.</li>
+          <ul class="clean-list">
+            <li>Teams of 2 to 4 builders (solo hackers welcome to match on-site)</li>
+            <li>Meals, Wi-Fi, and overnight workspace included</li>
+            <li>Instant digital entry pass saved in your browser</li>
           </ul>
-
-          <div class="fee-preview" id="fee-preview">
-            <span>Estimated Registration Fee</span>
-            <strong id="selected-fee">₹0</strong>
-            <small id="team-rule-hint">Select an event to view team requirements.</small>
-          </div>
         </div>
 
-        <form class="register-form" id="registration-form" novalidate>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="full-name">Full Name *</label>
-              <input type="text" id="full-name" name="fullName" placeholder="e.g., Aarav Sharma" required />
+        <form class="register-surface surface reveal" id="registration-form" style="--delay: 60ms;" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" placeholder="Aarav Sharma" required />
             </div>
-            <div class="form-group">
-              <label for="email">College Email *</label>
-              <input type="email" id="email" name="email" placeholder="aarav@college.edu" required />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="phone">Phone Number *</label>
-              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required />
-            </div>
-            <div class="form-group">
-              <label for="college">College / Institution *</label>
-              <input type="text" id="college" name="college" placeholder="Lovely Professional University" required />
+            <div class="field">
+              <label for="email">College Email</label>
+              <input type="email" id="email" placeholder="aarav@college.edu" required />
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="event-select">Select Event *</label>
-              <select id="event-select" name="eventId" required>
-                <option value="">-- Choose an Event --</option>
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="field">
+              <label for="college">College Name</label>
+              <input type="text" id="college" placeholder="Your University or Institute" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="track-select">Preferred Track</label>
+              <select id="track-select" required>
+                <option value="ai">AI &amp; Everyday Tools</option>
+                <option value="fintech">FinTech &amp; Campus Life</option>
+                <option value="climate">Climate &amp; Hardware</option>
+                <option value="open">Open Innovation</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="participation-type">Participation Mode</label>
-              <select id="participation-type" name="mode">
-                <option value="solo">Solo Participant</option>
-                <option value="team">Team Leader</option>
+            <div class="field">
+              <label for="mode-select">Team Mode</label>
+              <select id="mode-select">
+                <option value="team">Team (2–4 members)</option>
+                <option value="solo">Solo (Match on Day 1)</option>
               </select>
             </div>
           </div>
 
-          <div class="form-row team-fields hidden" id="team-fields">
-            <div class="form-group">
-              <label for="team-name">Team Name *</label>
-              <input type="text" id="team-name" name="teamName" placeholder="e.g., ByteBandits" />
+          <div class="field-row" id="team-row">
+            <div class="field">
+              <label for="team-name">Team Name</label>
+              <input type="text" id="team-name" placeholder="NightShippers" />
             </div>
-            <div class="form-group">
-              <label for="team-members">Teammates (Comma-separated names)</label>
-              <input type="text" id="team-members" name="teamMembers" placeholder="Riya Verma, Kabir Singh" />
+            <div class="field">
+              <label for="teammates">Teammates</label>
+              <input type="text" id="teammates" placeholder="Riya, Kabir" />
             </div>
           </div>
 
-          <p class="form-error" id="form-error" role="alert"></p>
+          <p class="form-feedback" id="form-feedback" role="alert"></p>
 
-          <button type="submit" class="btn btn-primary btn-full">Generate Entry Pass</button>
+          <button type="submit" class="btn btn-accent btn-full">Generate Entry Pass</button>
         </form>
       </div>
     </section>
 
-    <!-- Speakers & Sponsors Section -->
-    <section class="section section-alt" id="speakers">
+    <!-- Digital Pass Wallet -->
+    <section class="section" id="passes">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Keynote Guests</span>
-            <h2>Industry Mentors &amp; Judges</h2>
+        <div class="section-row reveal">
+          <div class="section-head">
+            <span class="eyebrow">Entry Wallet</span>
+            <h2>Your passes.</h2>
           </div>
+          <button class="btn btn-ghost btn-sm hidden" id="clear-passes-btn" type="button">Clear Passes</button>
         </div>
 
-        <div class="speakers-grid">
-          <article class="speaker-card">
-            <div class="avatar">DR</div>
-            <h3>Dr. Ananya Mehta</h3>
-            <p class="role">Principal AI Scientist, CloudScale Labs</p>
-            <p class="topic">Keynote: Building Reliable Agentic Systems at Campus Scale</p>
-          </article>
-          <article class="speaker-card">
-            <div class="avatar">RV</div>
-            <h3>Rohan Kulkarni</h3>
-            <p class="role">Staff Robotics Engineer, AutoBots India</p>
-            <p class="topic">Workshop: Autonomous Navigation &amp; Sensor Fusion</p>
-          </article>
-          <article class="speaker-card">
-            <div class="avatar">NS</div>
-            <h3>Neha Subramanian</h3>
-            <p class="role">Security Architect, FinShield</p>
-            <p class="topic">Fireside Chat: Breaking &amp; Securing Modern Web APIs</p>
-          </article>
-        </div>
-
-        <div class="sponsors-strip">
-          <span class="sponsors-label">Supported By</span>
-          <div class="sponsors-list">
-            <div class="sponsor-pill">CloudScale AI</div>
-            <div class="sponsor-pill">DevForge Tools</div>
-            <div class="sponsor-pill">RoboCore Dynamics</div>
-            <div class="sponsor-pill">PixelArena Esports</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Saved Passes Section -->
-    <section class="section" id="my-passes">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Participant Wallet</span>
-            <h2>Your Registered Passes</h2>
-          </div>
-          <button class="btn btn-secondary btn-sm" id="clear-passes-btn" type="button">Clear Local Passes</button>
-        </div>
-        <div class="passes-grid" id="passes-grid">
-          <p class="empty-state">No passes generated yet. Register for an event above to view your QR pass here.</p>
-        </div>
+        <div class="passes-grid reveal" id="passes-grid" style="--delay: 30ms;"></div>
       </div>
     </section>
 
     <!-- FAQ Section -->
-    <section class="section section-alt" id="faq">
-      <div class="container faq-container">
-        <div class="section-header center">
-          <div>
-            <span class="section-eyebrow">Need Help?</span>
-            <h2>Frequently Asked Questions</h2>
-          </div>
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Questions</span>
+          <h2>Quick answers.</h2>
         </div>
 
-        <div class="faq-list">
+        <div class="faq-list reveal" style="--delay: 30ms;">
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Who is eligible to participate in NEXUS '26?
-              <span class="faq-icon">+</span>
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              Who can join HackNexus?
+              <span class="faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              <p>All undergraduate and postgraduate students from recognized colleges and universities with a valid student ID card can participate.</p>
+            <div class="faq-content">
+              <p>Any undergraduate or postgraduate student in India with a valid college ID card.</p>
             </div>
           </div>
+
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Can students from different colleges form a single team?
-              <span class="faq-icon">+</span>
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              Is there a registration fee?
+              <span class="faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              <p>Yes! Cross-college teams are welcome in HackNexus 24H, RoboWars, and UI/UX Sprint as long as every member carries a valid college ID.</p>
+            <div class="faq-content">
+              <p>No. HackNexus is free to enter, with meals, workspace, and high-speed Wi-Fi covered for all participants.</p>
             </div>
           </div>
+
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              How do QR-coded entry passes work at the venue?
-              <span class="faq-icon">+</span>
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              Can we start coding before the event?
+              <span class="faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              <p>Upon registration, you receive a unique pass code. Event coordinators scan your pass at the auditorium or lab entrance to mark instant check-in.</p>
+            <div class="faq-content">
+              <p>Please build your project during the 36-hour window. Open-source libraries and starter boilerplates are fine.</p>
             </div>
           </div>
+
           <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Are laptops and hardware kits provided for workshops?
-              <span class="faq-icon">+</span>
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              What if I do not have a team yet?
+              <span class="faq-plus" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              <p>Participants must bring their own laptops for coding and AI workshops. Robotics microcontrollers and testing arenas are provided on-site.</p>
+            <div class="faq-content">
+              <p>Select Solo mode when registering. We host a quick team-matching session right after kickoff on Saturday morning.</p>
             </div>
           </div>
         </div>
@@ -350,200 +443,122 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Minimal Footer -->
   <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="#home" class="logo">
-          <span class="logo-mark">N</span>
-          <span>NEXUS <span class="accent">'26</span></span>
-        </a>
-        <p class="footer-desc">
-          Annual Student Technical Festival organized by the School of Computer Science &amp; Engineering Student Committee.
-        </p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand">
+          <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="2.5" fill="currentColor" />
+            <rect x="13" y="13" width="9" height="9" rx="2.5" fill="currentColor" />
+            <circle cx="17.5" cy="6.5" r="4.5" fill="var(--accent)" />
+          </svg>
+          <span>HackNexus '26</span>
+        </span>
+        <p>Innovation Hall, Campus Block 34 &middot; hello@hacknexus.in</p>
       </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#events">All Events</a></li>
-          <li><a href="#schedule">Fest Schedule</a></li>
-          <li><a href="#register">Registration</a></li>
-          <li><a href="#faq">FAQs</a></li>
-        </ul>
+      <div class="footer-links">
+        <a href="#tracks">Tracks</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#prizes">Prizes</a>
+        <a href="#register">Register</a>
       </div>
-      <div>
-        <h4>Contact Coordinators</h4>
-        <ul>
-          <li>Email: techfest@campus.edu</li>
-          <li>Helpdesk: +91 98110 00426</li>
-          <li>Venue: Innovation Block, Block 34</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026–2027 NEXUS TechFest Team Project. Built for Software Project Management (SPM).</p>
     </div>
   </footer>
 
-  <!-- Event Detail Modal -->
-  <div class="modal-backdrop hidden" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
-      <span class="event-badge" id="modal-category">Category</span>
-      <h3 id="modal-title">Event Title</h3>
-      <p id="modal-desc" class="modal-desc"></p>
-      <div class="modal-meta">
-        <div><span>Venue</span><strong id="modal-venue"></strong></div>
-        <div><span>Team Size</span><strong id="modal-team"></strong></div>
-        <div><span>Prize Pool</span><strong id="modal-prize"></strong></div>
-        <div><span>Reg. Fee</span><strong id="modal-fee"></strong></div>
-      </div>
-      <div class="modal-rules">
-        <h4>Key Rules</h4>
-        <ul id="modal-rules-list"></ul>
-      </div>
-      <button class="btn btn-primary btn-full" id="modal-register-btn">Proceed to Register</button>
-    </div>
-  </div>
-
   <script>
-    const EVENTS = [
-      {
-        id: "hacknexus",
-        title: "HackNexus 24H",
-        category: "technical",
-        categoryLabel: "Coding & AI",
-        teamMin: 2,
-        teamMax: 4,
-        fee: 300,
-        prize: "₹80,000",
-        venue: "Central Innovation Hall",
-        timing: "Day 1 • 10:00 AM",
-        description: "Build working AI, FinTech, or Campus Sustainability prototypes in an intense 24-hour sprint mentored by industry engineers.",
-        rules: [
-          "Teams must consist of 2 to 4 members.",
-          "All source code must be committed to GitHub during the 24-hour window.",
-          "Pre-built templates are allowed only if declared at check-in."
-        ]
+    const TRACKS = {
+      ai: {
+        tag: "Track Focus · Automation",
+        title: "AI & Everyday Tools",
+        desc: "Build practical assistants, voice interfaces, or classroom tools that work smoothly in English and Indian regional languages.",
+        stack: "Python, TypeScript, Open APIs",
+        award: "₹25,000 + Cloud Credits",
+        svg: `
+          <svg viewBox="0 0 220 180" fill="none">
+            <rect x="16" y="18" width="188" height="144" rx="20" fill="#F5F5F7"/>
+            <circle cx="72" cy="90" r="24" fill="#FFFFFF"/>
+            <circle cx="72" cy="90" r="8" fill="#E8501A"/>
+            <path d="M96 90H132" stroke="#111113" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="132" y="64" width="52" height="52" rx="14" fill="#111113"/>
+            <path d="M148 90L155 97L169 83" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
       },
-      {
-        id: "robowars",
-        title: "RoboWars Arena",
-        category: "robotics",
-        categoryLabel: "Robotics",
-        teamMin: 2,
-        teamMax: 5,
-        fee: 400,
-        prize: "₹50,000",
-        venue: "Open Air Amphitheatre",
-        timing: "Day 2 • 01:30 PM",
-        description: "Design and pilot custom wired or wireless combat bots under 15 kg inside our reinforced polycarbonate arena.",
-        rules: [
-          "Maximum bot weight is 15 kg with safety kill-switch mandatory.",
-          "Flame-based or liquid projectiles are strictly prohibited.",
-          "Each match lasts 3 minutes with knockout progression."
-        ]
+      fintech: {
+        tag: "Track Focus · Student Economy",
+        title: "FinTech & Campus Life",
+        desc: "Design smarter student expense trackers, split-payment utilities, or streamlined campus hostel and mess workflows.",
+        stack: "React, Node.js, SQL / UPI APIs",
+        award: "₹25,000 + Partner Perks",
+        svg: `
+          <svg viewBox="0 0 220 180" fill="none">
+            <rect x="16" y="18" width="188" height="144" rx="20" fill="#F5F5F7"/>
+            <rect x="44" y="48" width="132" height="84" rx="14" fill="#FFFFFF"/>
+            <rect x="60" y="68" width="38" height="10" rx="5" fill="#E8501A"/>
+            <rect x="60" y="90" width="96" height="8" rx="4" fill="#E4E4E7"/>
+            <rect x="60" y="106" width="64" height="8" rx="4" fill="#111113"/>
+          </svg>`
       },
-      {
-        id: "codeclash",
-        title: "CodeClash ICPC",
-        category: "technical",
-        categoryLabel: "Coding & AI",
-        teamMin: 1,
-        teamMax: 2,
-        fee: 100,
-        prize: "₹35,000",
-        venue: "CS Lab Complex 2",
-        timing: "Day 1 • 02:00 PM",
-        description: "Two-round algorithmic programming battle testing data structures, dynamic programming, and speed under pressure.",
-        rules: [
-          "Allowed languages: C++, Java, Python 3.",
-          "Internet access is restricted to the judging platform only.",
-          "Plagiarism results in immediate team disqualification."
-        ]
+      climate: {
+        tag: "Track Focus · Sustainability",
+        title: "Climate & Hardware",
+        desc: "Create low-cost IoT sensors, smart water or electricity monitors, and actionable tools for greener college campuses.",
+        stack: "ESP32, Arduino, Edge Analytics",
+        award: "₹25,000 + Lab Kits",
+        svg: `
+          <svg viewBox="0 0 220 180" fill="none">
+            <rect x="16" y="18" width="188" height="144" rx="20" fill="#F5F5F7"/>
+            <circle cx="110" cy="90" r="42" fill="#FFFFFF"/>
+            <path d="M110 64C95 76 92 98 110 116C128 98 125 76 110 64Z" fill="#E8501A"/>
+            <path d="M110 78V116" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
       },
-      {
-        id: "genai-workshop",
-        title: "Hands-On GenAI & RAG Lab",
-        category: "workshop",
-        categoryLabel: "Workshops",
-        teamMin: 1,
-        teamMax: 1,
-        fee: 150,
-        prize: "Cert + Swag",
-        venue: "Seminar Hall B",
-        timing: "Day 2 • 10:00 AM",
-        description: "Build and deploy your own vector-backed Retrieval-Augmented Generation web app in 4 hours with live mentor guidance.",
-        rules: [
-          "Solo registration only; bring a charged laptop.",
-          "Starter API keys and cloud credits will be distributed at check-in.",
-          "Participants receive verified completion certificates."
-        ]
-      },
-      {
-        id: "valorant-cup",
-        title: "Valorant Campus Cup",
-        category: "gaming",
-        categoryLabel: "Esports",
-        teamMin: 5,
-        teamMax: 5,
-        fee: 500,
-        prize: "₹45,000",
-        venue: "Esports Gaming Zone",
-        timing: "Day 2 • 11:00 AM",
-        description: "5v5 tactical LAN tournament featuring single-elimination qualifiers and a live-casted Best-of-3 Grand Finale.",
-        rules: [
-          "Fixed roster of 5 players per squad.",
-          "Players may bring personal mice, headsets, and mousepads.",
-          "Standard tournament mode rules apply; toxicity leads to forfeiture."
-        ]
-      },
-      {
-        id: "line-follower",
-        title: "Autonomous Maze Runner",
-        category: "robotics",
-        categoryLabel: "Robotics",
-        teamMin: 1,
-        teamMax: 3,
-        fee: 200,
-        prize: "₹25,000",
-        venue: "Robotics Lab 104",
-        timing: "Day 3 • 10:30 AM",
-        description: "Program an autonomous IR/PID-guided rover to solve an unknown grid maze in the fastest time with zero manual control.",
-        rules: [
-          "Bot dimensions must fit within 22cm x 22cm.",
-          "Two calibration runs are allowed before the timed run.",
-          "No wireless communication during active maze traversal."
-        ]
+      open: {
+        tag: "Track Focus · Wildcard",
+        title: "Open Innovation",
+        desc: "Have a clean solution for healthcare, education, developer tooling, or accessibility? Bring any idea and ship it end-to-end.",
+        stack: "Any Language or Framework",
+        award: "₹25,000 + Fast-Track",
+        svg: `
+          <svg viewBox="0 0 220 180" fill="none">
+            <rect x="16" y="18" width="188" height="144" rx="20" fill="#F5F5F7"/>
+            <rect x="52" y="54" width="52" height="52" rx="14" fill="#FFFFFF"/>
+            <rect x="116" y="54" width="52" height="52" rx="26" fill="#E8501A"/>
+            <rect x="52" y="114" width="116" height="18" rx="9" fill="#111113"/>
+          </svg>`
       }
-    ];
+    };
 
     const SCHEDULE = {
       1: [
-        { time: "09:00 AM", title: "Registration Desk & QR Pass Check-in", venue: "Main Gate Atrium", tag: "General" },
-        { time: "10:00 AM", title: "Inaugural Ceremony & Keynote by Dr. Ananya Mehta", venue: "Main Auditorium", tag: "Keynote" },
-        { time: "11:30 AM", title: "HackNexus 24H Kickoff & Problem Statement Release", venue: "Central Innovation Hall", tag: "Hackathon" },
-        { time: "02:00 PM", title: "CodeClash ICPC — Preliminary Round", venue: "CS Lab Complex 2", tag: "Coding" }
+        { time: "08:30 AM", title: "Campus Check-in & Breakfast", venue: "Innovation Hall Lobby" },
+        { time: "10:00 AM", title: "Opening Keynote & Team Matching", venue: "Main Auditorium" },
+        { time: "11:00 AM", title: "Hacking Begins", venue: "Workspace Floor" },
+        { time: "06:00 PM", title: "First Mentor Checkpoint", venue: "Mentorship Pods" }
       ],
       2: [
-        { time: "10:00 AM", title: "Hands-On GenAI & RAG Workshop", venue: "Seminar Hall B", tag: "Workshop" },
-        { time: "11:00 AM", title: "Valorant Campus Cup — Quarterfinals", venue: "Esports Gaming Zone", tag: "Esports" },
-        { time: "01:30 PM", title: "RoboWars Arena — Knockout Bouts", venue: "Open Air Amphitheatre", tag: "Robotics" },
-        { time: "05:00 PM", title: "HackNexus 24H Final Pitching & Jury Demo", venue: "Central Innovation Hall", tag: "Hackathon" }
-      ],
-      3: [
-        { time: "10:30 AM", title: "Autonomous Maze Runner Finals", venue: "Robotics Lab 104", tag: "Robotics" },
-        { time: "01:00 PM", title: "Fireside Chat: Securing Modern Web APIs", venue: "Main Auditorium", tag: "Talk" },
-        { time: "03:00 PM", title: "Valorant Grand Finale (BO3 Live Stream)", venue: "Main Auditorium", tag: "Esports" },
-        { time: "05:30 PM", title: "Valedictory & ₹2.5L+ Prize Distribution", venue: "Main Auditorium", tag: "Closing" }
+        { time: "01:00 AM", title: "Midnight Chai & Rapid Feedback", venue: "Atrium Lounge" },
+        { time: "11:00 AM", title: "Code Freeze & Project Submission", venue: "Submission Portal" },
+        { time: "01:30 PM", title: "Live Product Demos & Judging", venue: "Main Auditorium" },
+        { time: "04:30 PM", title: "Winners & Closing Remarks", venue: "Main Auditorium" }
       ]
     };
 
-    // Countdown Timer (Target: Feb 20, 2027 09:00 AM)
-    const festDate = new Date("2027-02-20T09:00:00").getTime();
+    const PASSES_KEY = "hacknexus26_passes";
+    const eventDate = new Date("2027-02-20T10:00:00").getTime();
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Countdown
     function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, festDate - now);
+      const diff = Math.max(0, eventDate - Date.now());
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
       const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const m = Math.floor((diff / (1000 * 60)) % 60);
@@ -556,12 +571,18 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Mobile Navigation Toggle
+    // Sticky Navbar Elevation & Mobile Menu
+    const navbar = document.getElementById("navbar");
     const navToggle = document.getElementById("nav-toggle");
     const navLinks = document.getElementById("nav-links");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 12);
+    }, { passive: true });
+
     navToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
+      const open = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(open));
     });
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
@@ -570,182 +591,102 @@
       });
     });
 
-    // Render Events & Filters
-    const eventsGrid = document.getElementById("events-grid");
-    const eventSelect = document.getElementById("event-select");
-    const searchInput = document.getElementById("event-search");
-    let currentCategory = "all";
+    // Blur Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-    function formatTeamSize(ev) {
-      return ev.teamMin === ev.teamMax
-        ? ev.teamMin === 1 ? "Solo" : `${ev.teamMin} Members`
-        : `${ev.teamMin}–${ev.teamMax} Members`;
-    }
+    // Track Switcher with Blur Transition
+    const trackPanel = document.getElementById("track-panel");
+    const trackSelect = document.getElementById("track-select");
+    let activeTrackKey = "ai";
 
-    function renderEvents() {
-      const query = searchInput.value.trim().toLowerCase();
-      const filtered = EVENTS.filter((ev) => {
-        const matchesCat = currentCategory === "all" || ev.category === currentCategory;
-        const matchesQuery =
-          ev.title.toLowerCase().includes(query) ||
-          ev.description.toLowerCase().includes(query) ||
-          ev.venue.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
+    function renderTrack(key, animate = true) {
+      const data = TRACKS[key];
+      if (!data) return;
+      activeTrackKey = key;
 
-      if (filtered.length === 0) {
-        eventsGrid.innerHTML = `<p class="empty-state">No events match your current filter. Try another keyword or category.</p>`;
+      const apply = () => {
+        document.getElementById("track-tag").textContent = data.tag;
+        document.getElementById("track-title").textContent = data.title;
+        document.getElementById("track-desc").textContent = data.desc;
+        document.getElementById("track-stack").textContent = data.stack;
+        document.getElementById("track-award").textContent = data.award;
+        document.getElementById("track-svg-wrap").innerHTML = data.svg;
+        trackPanel.classList.remove("is-switching");
+      };
+
+      if (!animate) {
+        apply();
         return;
       }
 
-      eventsGrid.innerHTML = filtered
-        .map(
-          (ev) => `
-          <article class="event-card">
-            <div class="event-top">
-              <span class="event-badge">${ev.categoryLabel}</span>
-              <span class="event-fee">₹${ev.fee}</span>
-            </div>
-            <h3>${ev.title}</h3>
-            <p>${ev.description}</p>
-            <div class="event-meta">
-              <span>📍 ${ev.venue}</span>
-              <span>👥 ${formatTeamSize(ev)}</span>
-              <span>🏆 ${ev.prize}</span>
-            </div>
-            <div class="event-actions">
-              <button class="btn btn-secondary btn-sm" onclick="openEventModal('${ev.id}')">Rules &amp; Info</button>
-              <button class="btn btn-primary btn-sm" onclick="selectEventForRegistration('${ev.id}')">Register</button>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+      trackPanel.classList.add("is-switching");
+      setTimeout(apply, 90);
     }
 
-    function populateEventSelect() {
-      EVENTS.forEach((ev) => {
-        const option = document.createElement("option");
-        option.value = ev.id;
-        option.textContent = `${ev.title} (₹${ev.fee} • ${formatTeamSize(ev)})`;
-        eventSelect.appendChild(option);
-      });
-    }
-
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
+    document.querySelectorAll(".track-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".track-tab").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
         btn.classList.add("active");
-        currentCategory = btn.dataset.category;
-        renderEvents();
+        btn.setAttribute("aria-selected", "true");
+        renderTrack(btn.dataset.track, true);
       });
     });
-    searchInput.addEventListener("input", renderEvents);
 
-    // Event Modal
-    const modal = document.getElementById("event-modal");
-    let modalEventId = null;
-
-    window.openEventModal = function (id) {
-      const ev = EVENTS.find((item) => item.id === id);
-      if (!ev) return;
-      modalEventId = ev.id;
-      document.getElementById("modal-category").textContent = ev.categoryLabel;
-      document.getElementById("modal-title").textContent = ev.title;
-      document.getElementById("modal-desc").textContent = ev.description;
-      document.getElementById("modal-venue").textContent = ev.venue;
-      document.getElementById("modal-team").textContent = formatTeamSize(ev);
-      document.getElementById("modal-prize").textContent = ev.prize;
-      document.getElementById("modal-fee").textContent = `₹${ev.fee}`;
-      document.getElementById("modal-rules-list").innerHTML = ev.rules.map((r) => `<li>${r}</li>`).join("");
-      modal.classList.remove("hidden");
-    };
-
-    function closeModal() {
-      modal.classList.add("hidden");
-    }
-    document.getElementById("modal-close").addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.getElementById("modal-register-btn").addEventListener("click", () => {
-      if (modalEventId) {
-        selectEventForRegistration(modalEventId);
-        closeModal();
-      }
+    document.getElementById("track-register-btn").addEventListener("click", () => {
+      trackSelect.value = activeTrackKey;
+      document.getElementById("register").scrollIntoView({ behavior: "smooth" });
     });
 
-    // Schedule Tabs
-    const timelineEl = document.getElementById("schedule-timeline");
+    // Schedule Switcher
+    const scheduleList = document.getElementById("schedule-list");
     function renderSchedule(day) {
-      const items = SCHEDULE[day] || [];
-      timelineEl.innerHTML = items
+      const slots = SCHEDULE[day] || [];
+      scheduleList.innerHTML = slots
         .map(
           (slot) => `
-          <div class="timeline-item">
-            <div class="timeline-time">${slot.time}</div>
-            <div class="timeline-card">
-              <span class="event-badge">${slot.tag}</span>
-              <h3>${slot.title}</h3>
-              <p>📍 ${slot.venue}</p>
-            </div>
+          <div class="schedule-row">
+            <span class="schedule-time">${slot.time}</span>
+            <strong class="schedule-title">${slot.title}</strong>
+            <span class="schedule-venue">${slot.venue}</span>
           </div>
         `
         )
         .join("");
     }
 
-    document.querySelectorAll(".day-btn").forEach((btn) => {
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".day-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         renderSchedule(btn.dataset.day);
       });
     });
 
-    // Registration Form & Local QR Pass Storage
-    const participationSelect = document.getElementById("participation-type");
-    const teamFields = document.getElementById("team-fields");
-    const selectedFeeEl = document.getElementById("selected-fee");
-    const teamRuleHintEl = document.getElementById("team-rule-hint");
-    const formErrorEl = document.getElementById("form-error");
-    const PASSES_KEY = "nexus26_passes";
+    // Registration & Passes
+    const modeSelect = document.getElementById("mode-select");
+    const teamRow = document.getElementById("team-row");
+    const feedbackEl = document.getElementById("form-feedback");
+    const clearPassesBtn = document.getElementById("clear-passes-btn");
 
-    function syncEventConstraints() {
-      const ev = EVENTS.find((item) => item.id === eventSelect.value);
-      if (!ev) {
-        selectedFeeEl.textContent = "₹0";
-        teamRuleHintEl.textContent = "Select an event to view team requirements.";
-        return;
-      }
-      selectedFeeEl.textContent = `₹${ev.fee}`;
-      teamRuleHintEl.textContent = `Allowed size: ${formatTeamSize(ev)} • Venue: ${ev.venue}`;
-      if (ev.teamMin > 1) {
-        participationSelect.value = "team";
-      } else if (ev.teamMax === 1) {
-        participationSelect.value = "solo";
-      }
-      toggleTeamFields();
-    }
+    modeSelect.addEventListener("change", () => {
+      teamRow.classList.toggle("hidden", modeSelect.value !== "team");
+    });
 
-    function toggleTeamFields() {
-      if (participationSelect.value === "team") {
-        teamFields.classList.remove("hidden");
-      } else {
-        teamFields.classList.add("hidden");
-      }
-    }
-
-    window.selectEventForRegistration = function (id) {
-      eventSelect.value = id;
-      syncEventConstraints();
-      document.getElementById("register").scrollIntoView({ behavior: "smooth" });
-    };
-
-    eventSelect.addEventListener("change", syncEventConstraints);
-    participationSelect.addEventListener("change", toggleTeamFields);
-
-    function getSavedPasses() {
+    function getPasses() {
       try {
         return JSON.parse(localStorage.getItem(PASSES_KEY)) || [];
       } catch {
@@ -753,41 +694,28 @@
       }
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
     function renderPasses() {
-      const passes = getSavedPasses();
+      const passes = getPasses();
       document.getElementById("pass-count").textContent = String(passes.length);
-      const passesGrid = document.getElementById("passes-grid");
+      clearPassesBtn.classList.toggle("hidden", passes.length === 0);
+      const grid = document.getElementById("passes-grid");
 
       if (passes.length === 0) {
-        passesGrid.innerHTML = `<p class="empty-state">No passes generated yet. Register for an event above to view your QR pass here.</p>`;
+        grid.innerHTML = `<p class="empty-note">No entry pass yet. Register above to generate your pass.</p>`;
         return;
       }
 
-      passesGrid.innerHTML = passes
+      grid.innerHTML = passes
         .map(
           (p) => `
-          <article class="pass-card">
-            <div class="pass-header">
-              <span class="event-badge">VERIFIED PASS</span>
+          <article class="pass-ticket surface">
+            <div class="pass-top">
+              <span class="pass-tag">Confirmed Entry</span>
               <code>${escapeHtml(p.token)}</code>
             </div>
-            <h3>${escapeHtml(p.eventTitle)}</h3>
-            <p><strong>Participant:</strong> ${escapeHtml(p.fullName)}</p>
-            <p><strong>College:</strong> ${escapeHtml(p.college)}</p>
-            ${p.teamName ? `<p><strong>Team:</strong> ${escapeHtml(p.teamName)}</p>` : ""}
-            <div class="pass-footer">
-              <span>📍 ${escapeHtml(p.venue)}</span>
-              <span>${escapeHtml(p.timing)}</span>
-            </div>
+            <h3>${escapeHtml(p.trackTitle)}</h3>
+            <p class="pass-holder">${escapeHtml(p.fullName)} &middot; ${escapeHtml(p.college)}</p>
+            ${p.teamName ? `<p class="pass-team">Team ${escapeHtml(p.teamName)}</p>` : `<p class="pass-team">Solo Builder</p>`}
           </article>
         `
         )
@@ -796,67 +724,68 @@
 
     document.getElementById("registration-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      formErrorEl.textContent = "";
+      feedbackEl.className = "form-feedback";
+      feedbackEl.textContent = "";
 
       const fullName = document.getElementById("full-name").value.trim();
       const email = document.getElementById("email").value.trim();
       const phone = document.getElementById("phone").value.trim();
       const college = document.getElementById("college").value.trim();
-      const eventId = eventSelect.value;
-      const mode = participationSelect.value;
+      const trackKey = trackSelect.value;
+      const mode = modeSelect.value;
       const teamName = document.getElementById("team-name").value.trim();
 
-      if (!fullName || !email || !phone || !college || !eventId) {
-        formErrorEl.textContent = "Please complete all required fields marked with *.";
+      if (!fullName || !email || !phone || !college) {
+        feedbackEl.classList.add("is-error");
+        feedbackEl.textContent = "Please fill in your name, email, phone, and college.";
         return;
       }
-
-      const ev = EVENTS.find((item) => item.id === eventId);
-      if (ev.teamMin > 1 && mode !== "team") {
-        formErrorEl.textContent = `${ev.title} requires a team (${formatTeamSize(ev)}).`;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        feedbackEl.classList.add("is-error");
+        feedbackEl.textContent = "Enter a valid college email address.";
         return;
       }
       if (mode === "team" && !teamName) {
-        formErrorEl.textContent = "Please enter a team name for team registration.";
+        feedbackEl.classList.add("is-error");
+        feedbackEl.textContent = "Enter a team name, or switch to Solo mode.";
         return;
       }
 
-      const token = "NX26-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-      const passes = getSavedPasses();
+      const token = "HN26-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      const passes = getPasses();
       passes.unshift({
         token,
         fullName,
-        email,
         college,
-        eventTitle: ev.title,
-        venue: ev.venue,
-        timing: ev.timing,
+        trackTitle: TRACKS[trackKey].title,
         teamName: mode === "team" ? teamName : ""
       });
       localStorage.setItem(PASSES_KEY, JSON.stringify(passes));
       renderPasses();
       e.target.reset();
-      syncEventConstraints();
-      document.getElementById("my-passes").scrollIntoView({ behavior: "smooth" });
+      teamRow.classList.remove("hidden");
+
+      feedbackEl.classList.add("is-success");
+      feedbackEl.textContent = `Pass ${token} is ready below.`;
+      document.getElementById("passes").scrollIntoView({ behavior: "smooth" });
     });
 
-    document.getElementById("clear-passes-btn").addEventListener("click", () => {
+    clearPassesBtn.addEventListener("click", () => {
       localStorage.removeItem(PASSES_KEY);
       renderPasses();
     });
 
     // FAQ Accordion
-    document.querySelectorAll(".faq-question").forEach((btn) => {
+    document.querySelectorAll(".faq-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = btn.parentElement;
-        const isOpen = item.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(isOpen));
+        const open = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
       });
     });
 
-    // Initialize Page
-    populateEventSelect();
-    renderEvents();
+    // Initial Render
+    renderTrack("ai", false);
     renderSchedule("1");
     renderPasses();
   </script>
