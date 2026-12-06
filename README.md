@@ -28,6 +28,7 @@
 1. **Deliver an Apple / Linear / Notion-inspired frontend** (`index.html` + `style.css`) using borderless tonal depth (`#F5F5F7` canvas + `#FFFFFF` surfaces), a single solid accent (`#E8501A`), `DM Sans` + `Inter` typography, and `30ms` snappy micro-interactions with blur-on-scroll reveals.
 2. **Provide a complete Software Project Management (SPM) blueprint**—including Work Breakdown Structure (WBS), team roles, development activities, scalable folder architecture, and a normalized relational database schema—for scaling the platform with a backend API and persistent SQL database.
 
+
 ---
 
 ## ✨ Implemented Website Features
@@ -40,7 +41,7 @@ The live frontend in [`index.html`](index.html) and [`style.css`](style.css) cur
 - **Interactive Track Switcher:** Four hackathon tracks (*AI & Everyday Tools*, *FinTech & Campus Life*, *Climate & Hardware*, *Open Innovation*) with custom SVG visuals and smooth blur transitions.
 - **36-Hour Weekend Schedule:** Segmented Saturday/Sunday toggle with clean unboxed timeline rows.
 - **Prizes Bento & Mentors:** Asymmetric white surfaces highlighting the `₹1,00,000` Grand Winner, `₹50,000` Runner-Up, `₹25,000` Track Awards, and industry mentors.
-- **Zero-Paperwork Registration & Pass Wallet:** Solo/team registration form with instant `HN26-XXXXX` digital passes persisted in `localStorage`.
+- **Zero-Paperwork Registration & Pass Wallet:** Solo/team registration with instant `HN26-XXXXX` digital passes persisted in `localStorage`.
 - **Blur Scroll Animations & 30ms Feedback:** GPU-accelerated `blur(8px) -> blur(0)` `IntersectionObserver` scroll reveals, `30ms` button/tab transitions, and `prefers-reduced-motion` support.
 
 ---
